@@ -1,0 +1,17 @@
+{
+  "name": "great-person-quiz",
+  "version": "1.0.0",
+  "private": true,
+  "homepage": "https://nashi39.github.io/Artist",
+  "description": "偉人判定ジョークサイトのローカル開発用サーバー設定",
+  "scripts": {
+    "serve": "npx http-server . -c-1 -o",
+    "start": "npm run serve",
+    "predeploy": "npm install",
+    "deploy": "npx gh-pages -d ."
+  },
+  "devDependencies": {
+    "gh-pages": "^5.0.0",
+    "http-server": "^14.1.1"
+  }
+}

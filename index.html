@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ネタ</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Outfit:wght@600;900&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Canvas Confetti for celebration -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <div class="background-decorations">
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+  </div>
+
+  <main class="container">
+    <!-- クイズ画面 -->
+    <div id="quiz-card" class="card">
+      <div class="progress-bar-container">
+        <div id="progress-bar" class="progress-bar" style="width: 20%;"></div>
+        <span id="step-indicator" class="step-indicator">1 / 5</span>
+      </div>
+      
+      <div class="question-container">
+        <div class="avatar-container">
+          <span class="avatar-emoji">👑</span>
+        </div>
+        <h1 id="question-text" class="question-text">あなたは私が「偉人」だと思いますか？</h1>
+      </div>
+
+      <div class="button-group" id="btn-group">
+        <button id="btn-yes" class="btn btn-yes">はい！</button>
+        <button id="btn-no" class="btn btn-no">いいえ</button>
+      </div>
+    </div>
+
+    <!-- 結果画面（最初は非表示） -->
+    <div id="result-card" class="card result-card hidden">
+      <div class="celebration-icon">😁</div>
+      <h1 class="result-title">Noでいけると思った？</h1>
+      <p class="result-text">あなたの直感は正しい。私は歴史に名を刻むべき偉人です！</p>
+      <button id="btn-restart" class="btn btn-restart">もう一度試す</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
