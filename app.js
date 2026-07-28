@@ -1,30 +1,30 @@
 // クイズデータ
 const steps = [
   {
-    question: "あなたは私が「偉人」だと思いますか？",
-    emoji: "👑",
-    yesText: "はい！",
-    noText: "いいえ",
+    question: "あなたは私が「画伯」だと思いますか？",
+    emoji: "🎨",
+    yesText: "YES",
+    noText: "NO",
     setup: (noBtn) => {
       noBtn.style.transform = "scale(1)";
       noBtn.style.opacity = "1";
     }
   },
   {
-    question: "歴史の教科書に載っていてもおかしくないと思いませんか？",
-    emoji: "📚",
-    yesText: "たしかに！",
-    noText: "うーん...",
+    question: "ああ、芸術家の間違いか",
+    emoji: "🖌️",
+    yesText: "YES",
+    noText: "NO",
     setup: (noBtn) => {
       noBtn.style.transform = "scale(0.85)";
       noBtn.style.opacity = "0.9";
     }
   },
   {
-    question: "もしかして照れていますか？本当は偉人だと思ってますよね？",
-    emoji: "🫣",
-    yesText: "はい（降伏）",
-    noText: "ちがいます",
+    question: "なら画家か？",
+    emoji: "🖼️",
+    yesText: "YES",
+    noText: "NO",
     setup: (noBtn) => {
       noBtn.style.transform = "scale(0.7) rotate(-2deg)";
       noBtn.style.opacity = "0.75";
@@ -32,10 +32,10 @@ const steps = [
     }
   },
   {
-    question: "私の放つオーラが眩しすぎて、直視できないのですね？",
-    emoji: "✨",
-    yesText: "眩しいです！",
-    noText: "いいえ？",
+    question: "うんうん。じゃあ巨匠だね？",
+    emoji: "👨‍🎨",
+    yesText: "YES",
+    noText: "NO",
     setup: (noBtn) => {
       noBtn.classList.remove("shaking", "runaway");
       noBtn.classList.add("timid");
@@ -44,10 +44,10 @@ const steps = [
     }
   },
   {
-    question: "最後の質問です。私は歴史に名を刻む「偉人」ですよね？",
-    emoji: "🐐", // GOAT (Greatest of All Time)
-    yesText: "間違いなく偉人です！",
-    noText: "絶対に違います",
+    question: "名匠なんて言い過ぎですよー",
+    emoji: "🧔‍♂️", // GOAT (Greatest of All Time)
+    yesText: "YES",
+    noText: "NO",
     setup: (noBtn) => {
       // 5回目はボタンが逃げるモード
       noBtn.classList.remove("shaking", "timid");
@@ -74,6 +74,9 @@ const progressBar = document.getElementById("progress-bar");
 const stepIndicator = document.getElementById("step-indicator");
 const questionText = document.getElementById("question-text");
 const avatarEmoji = document.querySelector(".avatar-emoji");
+const resultIcon = document.querySelector(".celebration-icon");
+const resultTitle = document.querySelector(".result-title");
+const resultText = document.querySelector(".result-text");
 const btnYes = document.getElementById("btn-yes");
 const btnNo = document.getElementById("btn-no");
 const btnRestart = document.getElementById("btn-restart");
@@ -118,6 +121,43 @@ function updateStep() {
 btnYes.addEventListener("click", () => {
   showCelebration();
 });
+
+function showCelebration() {
+  quizCard.classList.add("hidden");
+  resultCard.classList.remove("hidden");
+
+  if (currentStep === steps.length - 1) {
+    resultIcon.textContent = "🤣";
+    resultTitle.textContent = "Noでいけると思った？";
+    resultText.textContent = "深夜テンション作ったので多少の煽りは許してください。";
+  } else {
+    resultIcon.textContent = "😎";
+    resultTitle.textContent = "やっぱりそうだよね～";
+    resultText.textContent = "こっちはそこまで想定していなかったので特にありません。";
+  }
+  
+  // 紙吹雪を降らせる
+  const duration = 4 * 1000;
+  const animationEnd = Date.now() + duration;
+  const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 10000 };
+
+  function randomInRange(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  const interval = setInterval(function() {
+    const timeLeft = animationEnd - Date.now();
+
+    if (timeLeft <= 0) {
+      return clearInterval(interval);
+    }
+
+    const particleCount = 50 * (timeLeft / duration);
+    // 左右から紙吹雪を打ち上げる
+    confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+    confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+  }, 250);
+}
 
 // Noボタンの処理（1〜4ステップ目）
 btnNo.addEventListener("click", (e) => {
@@ -194,34 +234,6 @@ btnNo.addEventListener("mouseover", () => {
     moveNoButton();
   }
 });
-
-// 結果画面の表示
-function showCelebration() {
-  quizCard.classList.add("hidden");
-  resultCard.classList.remove("hidden");
-  
-  // 紙吹雪を降らせる
-  const duration = 4 * 1000;
-  const animationEnd = Date.now() + duration;
-  const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 10000 };
-
-  function randomInRange(min, max) {
-    return Math.random() * (max - min) + min;
-  }
-
-  const interval = setInterval(function() {
-    const timeLeft = animationEnd - Date.now();
-
-    if (timeLeft <= 0) {
-      return clearInterval(interval);
-    }
-
-    const particleCount = 50 * (timeLeft / duration);
-    // 左右から紙吹雪を打ち上げる
-    confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
-    confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
-  }, 250);
-}
 
 // もう一度試す
 btnRestart.addEventListener("click", () => {

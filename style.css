@@ -21,7 +21,7 @@
 
 body {
   font-family: var(--font-sans);
-  background: var(--bg-gradient);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.65), rgba(30, 27, 75, 0.65)), url("background/HDnhnGcbEAYNb_e.jpg") center/cover fixed no-repeat;
   color: var(--text-primary);
   min-height: 100vh;
   display: flex;
@@ -62,7 +62,7 @@ body {
 .circle-2 {
   width: 350px;
   height: 350px;
-  background: #ec4899;
+  background: #c0ec48;
   bottom: -10%;
   right: -10%;
   animation-delay: -5s;
@@ -118,7 +118,7 @@ body {
 
 .progress-bar {
   height: 6px;
-  background: linear-gradient(90deg, #6366f1, #ec4899);
+  background: linear-gradient(90deg, #6366f1, #ecdb48);
   border-radius: 3px;
   transition: width 0.4s ease-in-out;
 }
@@ -150,6 +150,7 @@ body {
 .avatar-emoji {
   font-size: 2.5rem;
   animation: pulse 2s infinite;
+  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
 }
 
 @keyframes pulse {
@@ -167,6 +168,16 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+.step-indicator,
+.result-title,
+.result-text,
+.cert-header,
+.cert-body,
+.btn {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 }
 
 /* Buttons */
@@ -297,7 +308,7 @@ body {
 .result-title {
   font-size: 1.8rem;
   margin-bottom: 12px;
-  background: linear-gradient(90deg, #a78bfa, #f472b6);
+  background: linear-gradient(90deg, #7773f1, #f4f472);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
